@@ -1,0 +1,101 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-ivory: #F7F3EC;
+  --color-ivory-soft: #FBF9F5;
+  --color-beige: #EAE1D3;
+  --color-sand: #D5C5AE;
+  --color-walnut: #5A4332;
+  --color-walnut-dark: #3B2B1F;
+  --color-charcoal: #1A1917;
+  --color-charcoal-soft: #2B2926;
+  --color-bronze: #A88452;
+  --color-bronze-light: #C6A87D;
+  --color-muted: #6C655D;
+
+  --font-serif: var(--font-cormorant), Georgia, serif;
+  --font-sans: var(--font-jakarta), system-ui, sans-serif;
+  --font-arabic: var(--font-arabic-ibm), system-ui, sans-serif;
+}
+
+:root {
+  --bg-primary: #F7F3EC;
+  --bg-secondary: #EAE1D3;
+  --text-primary: #1A1917;
+  --text-secondary: #6C655D;
+  --accent-walnut: #5A4332;
+  --accent-bronze: #A88452;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-jakarta), system-ui, sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Arabic RTL Typography overrides */
+html[dir="rtl"] body {
+  font-family: var(--font-arabic-ibm), system-ui, sans-serif;
+  line-height: 1.8;
+}
+
+html[dir="rtl"] .font-editorial {
+  font-family: var(--font-arabic-ibm), system-ui, sans-serif;
+  letter-spacing: 0 !important;
+  font-weight: 500;
+}
+
+html[dir="ltr"] .font-editorial {
+  font-family: var(--font-cormorant), Georgia, serif;
+}
+
+/* Custom luxury scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F7F3EC;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #C6B69F;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #5A4332;
+}
+
+/* Editorial hairline divider */
+.hairline {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    rgba(90, 67, 50, 0) 0%,
+    rgba(90, 67, 50, 0.22) 20%,
+    rgba(90, 67, 50, 0.22) 80%,
+    rgba(90, 67, 50, 0) 100%
+  );
+}
+
+/* Subtle architectural noise overlay */
+.grain-overlay {
+  background-image: radial-gradient(rgba(26, 25, 23, 0.04) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+/* Selection styling */
+::selection {
+  background-color: #5A4332;
+  color: #F7F3EC;
+}
